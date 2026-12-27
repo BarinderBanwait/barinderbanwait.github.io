@@ -13,7 +13,7 @@ I also contribute to development of the [_L-functions and modular forms database
 
 ### Mathematical animation videos
 
-1. [**Nonsplit**](https://www.youtube.com/watch?v=XQAioQGlpNA&t=210s)
+1. [**Nonsplit**](https://www.youtube.com/watch?v=XQAioQGlpNA)
 
 ### Video Games
 
