@@ -17,6 +17,8 @@ I also contribute to development of the [_L-functions and modular forms database
 
 ### Video Games
 
+1. [**Finiteness of Ш**]({{ "/games/finiteness-of-sha/" | relative_url }}) &mdash; a browser game about the Tate–Shafarevich group of the elliptic curve 389a1. This is a prototype. [Feedback welcome]({{ "/about/" | relative_url }}#contact).
+
 ### Papers (most recent first)
 
 1. **Second derivatives of _p_-adic _L_-functions and the Shafarevich--Tate group of rank-two CM elliptic curves**. 2026. Submitted. [arxiv](https://arxiv.org/abs/2609.08431)
