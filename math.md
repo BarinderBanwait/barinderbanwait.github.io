@@ -11,6 +11,12 @@ I work in Number Theory and Arithmetic Geometry with a computational approach. M
 
 I also contribute to development of the [_L-functions and modular forms database_](https://www.lmfdb.org/).
 
+### Mathematical animation videos
+
+1. [**Nonsplit**](https://www.youtube.com/watch?v=XQAioQGlpNA&t=210s)
+
+### Video Games
+
 ### Papers (most recent first)
 
 1. **Second derivatives of _p_-adic _L_-functions and the Shafarevich--Tate group of rank-two CM elliptic curves**. 2026. Submitted. [arxiv](https://arxiv.org/abs/2609.08431)
