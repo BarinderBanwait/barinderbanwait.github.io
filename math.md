@@ -17,7 +17,8 @@ I also contribute to development of the [_L-functions and modular forms database
 
 ### Video Games
 
-1. [**Finiteness of Ш**]({{ "/games/finiteness-of-sha/" | relative_url }}) &mdash; a browser game about the Tate–Shafarevich group of the elliptic curve 389a1. This is a prototype. [Feedback welcome]({{ "/about/" | relative_url }}#contact).
+1. [**The Legend of Langlands: The finiteness of Ш**]({{ "/games/finiteness-of-sha/" | relative_url }}) &mdash; a browser game about the Tate–Shafarevich group of the elliptic curve 389a1. This is a prototype. [Feedback welcome]({{ "/about/" | relative_url }}#contact).
+   <a href="{{ '/games/finiteness-of-sha/' | relative_url }}" style="display:block; width:240px; max-width:100%; margin-top:12px"><img src="{{ '/games/finiteness-of-sha/game_cover_art.png' | relative_url }}" alt="Play The Legend of Langlands: The finiteness of Ш" width="240" height="360" loading="lazy" style="display:block; max-width:100%; height:auto"></a>
 
 ### Papers (most recent first)
 
