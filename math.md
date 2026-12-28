@@ -13,7 +13,8 @@ I also contribute to development of the [_L-functions and modular forms database
 
 ### Mathematical animation videos
 
-1. [**Nonsplit**](https://www.youtube.com/watch?v=XQAioQGlpNA)
+1. [**Nonsplit**](https://www.youtube.com/watch?v=XQAioQGlpNA)<br>
+   How much of a proof can you hear? *Nonsplit* follows the nonsplit Cartan case of Serre’s uniformity problem from a torus to a tree of isogenies. At 8:42, listen for the gap between 6/5 and 7/6 as the drums fall silent.
 
 ### Video Games
 
