@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nonsplit Live · Barinder S. Banwait</title>
+<meta name="description" content="Mix eight silent loops from Nonsplit. Shift the colours, layer mathematical structures and tap along to your own music.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Nonsplit Live · Barinder S. Banwait">
+<meta property="og:description" content="A visual instrument made from a mathematical proof. Mix eight scenes with your own music.">
+<meta property="og:image" content="https://barindersbanwait.com/nonsplit-live/cover.jpg">
+<link rel="preload" href="Stills/01_Necklace.jpg" as="image">
+<style>
+:root{color-scheme:dark;--a:#88efd6;--b:#ffb375;--sub:#a6adb5;--line:#32383f;--ink:#0c0f13;--tile:#161a20}
+*{box-sizing:border-box}
+body{margin:auto;background:var(--ink);color:#f6f6f6;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:0 3vw 14px;max-width:1560px}
+header,.row,footer,.group{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:76px}h1{font-size:23px;letter-spacing:-.8px;margin:0;font-weight:600}
+small,header b,.tag,kbd,footer,.num,.meter{font:11px ui-monospace,Menlo,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--sub)}
+header b{font-size:12px;color:var(--a);margin-left:4px}
+button,input,select{font:inherit;cursor:pointer;accent-color:var(--a);color:inherit;min-width:0}
+button,select,input[type=number]{border:1px solid var(--line);background:var(--tile);border-radius:6px;padding:9px 12px;transition:background .14s}
+button:hover,select:hover{background:#292e36}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--a)}
+button.active{background:var(--a);color:#071f19}#black.active{background:#ff756c;color:#111}#pop{background:#e6ebed;color:#131617}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(322px,30%);gap:22px}
+.screen{display:flex;align-items:center;background:black;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;background:black;aspect-ratio:16/9}
+canvas:fullscreen{width:100vw;height:100vh;object-fit:contain;cursor:none}
+.monitor{display:flex;flex-direction:column;gap:12px;justify-content:center}
+#phase{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;flex:1;height:5px}
+#phase i{background:#323941}#phase i:nth-child(4n+1){background:#59606a}#phase i.on{background:var(--a)}
+.rack{display:flex;flex-direction:column;justify-content:space-evenly;gap:16px}
+section{border-top:1px solid var(--line);display:grid;gap:13px;padding-top:14px}
+strong{font-weight:550}
+input[type=range]{margin:0;width:100%;height:16px;display:block}
+input[type=number]{font:600 20px ui-monospace,monospace;width:84px;padding:6px 5px;text-align:center}
+label{display:grid;grid-template-columns:57px 1fr 50px;gap:10px;align-items:center;font-size:13px}
+output{text-align:right;font:12px ui-monospace,monospace}
+.a{color:var(--a)}.b{color:var(--b)}
+#mix{accent-color:#f6f6f6}
+#toA,#toB{font-size:13px;min-width:34%;padding:9px 5px}
+#bank{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:11px 0 20px}
+.pad{border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--tile)}
+.pad button{border:none;border-radius:0;padding:0;background:transparent;width:100%}
+.pad button:hover{background:#30363d}
+.pad img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.pad .name{display:flex;align-items:center;gap:7px;padding:10px;font-weight:500;font-size:13px}
+.pad .assign{display:flex;border-top:1px solid var(--line)}
+.assign button{padding:6px;color:var(--sub);font-size:11px}
+.assign button+button{border-left:1px solid var(--line)}
+.assign .selA{background:var(--a);color:#101a1a}.assign .selB{background:var(--b);color:#1d1510}
+#bankHead{margin-top:24px}footer{border-top:1px solid var(--line);padding-top:14px;line-height:1.8;flex-wrap:wrap;text-transform:none;letter-spacing:0}
+kbd{border:1px solid #444b55;border-radius:3px;padding:2px 5px;margin:0 2px;color:#fff}#msg{color:var(--a)}
+@media(max-width:1000px){main{grid-template-columns:1fr 305px;gap:12px}#bank{grid-template-columns:repeat(4,1fr)}.rack{gap:9px}section{gap:9px;padding-top:9px}button,select{padding:7px}body{padding:0 15px}}
+@media(max-width:740px){main{grid-template-columns:1fr}header{height:auto;padding:12px 0;flex-wrap:wrap}#bank{grid-template-columns:repeat(2,1fr)}.group{flex-wrap:wrap}#bankHead small{display:none}}
+@media(min-width:1001px) and (max-height:800px){body{max-width:min(100%,calc(197vh - 144px))}header{height:59px}#bankHead{margin-top:14px}#bank{margin:8px 0 11px}section{gap:8px;padding-top:8px}.rack{gap:10px}.pad .name{padding:7px}.assign button{padding:4px}}
+a{color:var(--a);text-underline-offset:3px}
+dialog{background:var(--tile);color:white;border:1px solid var(--line);border-radius:12px;max-width:min(450px,92vw);padding:24px;line-height:1.6}dialog::backdrop{background:#000b}
+dialog p{color:#d3d8de}dialog .row b{font-size:19px}
+#help{border-radius:50%;width:34px;padding:6px}
+#msg{max-width:80%;line-height:1.4}
+@media(max-width:740px){
+body{padding:0 12px}header .group:last-child{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}header button{font-size:12px;padding:9px 2px}
+.screen{position:sticky;top:0;z-index:1}
+#bank{grid-template-columns:repeat(4,1fr);gap:5px}.pad .name{font-size:11px;padding:5px 1px;justify-content:center}.pad .num{display:none}.assign button{padding:10px 0}
+footer span:first-child{display:none}#bankHead small{display:inline;font-size:0}#bankHead small:after{content:'tap a scene to mix';font-size:10px}#bankHead{margin-top:15px}
+}
+</style>
+<header>
+<div class="group"><svg width="41" height="41" viewBox="-22 -22 44 44" fill="none" stroke="#88efd6" stroke-width="1.4">
+<ellipse rx="20" ry="8" transform="rotate(30)"/><ellipse rx="20" ry="8" transform="rotate(90)"/><ellipse rx="20" ry="8" transform="rotate(150)"/></svg>
+<h1>Nonsplit <b>Live</b></h1><button id="help" title="How to play" aria-label="How to play">?</button></div>
+<div class="group"><button id="hold">Freeze</button><button id="black">Blackout</button><button id="full">Full screen</button><button id="pop">Output ↗</button></div>
+</header>
+<dialog id="info"><div class="row"><b>Playing Nonsplit</b><button onclick="this.closest('dialog').close()">Close</button></div>
+<p>Each loop comes from a scene in <a target="_blank" rel="noopener" href="https://youtu.be/XQAioQGlpNA">Nonsplit</a>, a film about Serre’s uniformity question. The mixer is silent. Put on a track you love.</p>
+<p>Tap a picture to bring it in. Or choose A below Necklace and B below Horizon, select Screen and move the fader to the middle. Try changing Hue as the stars rise behind the torus.</p>
+<p>Tap the tempo a few times, then hit Restart on the downbeat. At 1× each loop takes four bars of 4/4. The mixer follows your taps and has no microphone access.</p>
+<p>On desktop Chrome, click Output and move the new window to a projector. Double-click its picture to fill the screen. Clips load as you go, so try all eight before a set.</p>
+<a href="https://barindersbanwait.com/">Barinder S. Banwait</a></dialog>
+<main>
+<div class="monitor">
+<div class="screen"><canvas id="view" width="1280" height="720"></canvas></div>
+<div class="row"><small id="msg">Loading</small><div id="phase"></div><small>16 beats</small></div>
+</div>
+<div class="rack">
+<section>
+<div class="row"><div class="group"><input type="number" id="bpm" aria-label="Tempo" min="40" max="240" value="120"><small>BPM</small></div>
+<button id="tap">Tap</button><button id="sync">Restart</button>
+<select id="speed" aria-label="Playback multiplier"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</section>
+<section>
+<div class="row"><button id="toA" class="a"></button><small>mix</small><button id="toB" class="b"></button></div>
+<input id="mix" type="range" value="0" aria-label="Crossfade A to B">
+<div class="row"><span>Transition</span><select id="fade"><option value="0">Cut</option><option value="1">1 beat</option><option value="4" selected>4 beats</option><option value="8">8 beats</option><option value="16">16 beats</option></select>
+<select id="mode" aria-label="Blend"><option>Blend</option><option>Screen</option><option>Add</option></select></div>
+</section>
+<section>
+<div class="row"><small>Projection</small><button id="mirror">Mirror</button><button id="reset">Reset FX</button></div>
+<label>Hue<input id="hue" type="range" min="-180" max="180" value="0"><output></output></label>
+<label>Zoom<input id="zoom" type="range" min="100" max="300" value="100"><output></output></label>
+<label>Trails<input id="trail" type="range" min="0" max="96" value="0"><output></output></label>
+<label>Light<input id="light" type="range" min="0" max="220" value="100"><output></output></label>
+</section>
+</div>
+</main>
+<div class="row" id="bankHead"><strong>Scene bank</strong><small>Click a scene to mix in &nbsp; / &nbsp; A or B to load a deck</small></div>
+<div id="bank"></div>
+<footer><span><kbd>1–8</kbd> scene &nbsp; <kbd>←</kbd><kbd>→</kbd> mix &nbsp; <kbd>T</kbd> tap &nbsp; <kbd>R</kbd> restart &nbsp; <kbd>M</kbd> mirror &nbsp; <kbd>Space</kbd> freeze &nbsp; <kbd>B</kbd> black &nbsp; <kbd>F</kbd> full screen</span><span><a href="https://barindersbanwait.com/">Barinder S. Banwait</a> &nbsp; / &nbsp; <a href="https://youtu.be/XQAioQGlpNA" target="_blank" rel="noopener">Watch Nonsplit ↗</a></span></footer>
+<noscript>Enable JavaScript or use the MP4s in Loops.</noscript>
+<script>
+const clips=["01_Necklace","02_Crystal","03_Eclipse","04_Horizon","05_Spiral","06_Ridge","07_Pairing","08_Transit"];
+const el=id=>document.getElementById(id), val=id=>Number(el(id).value);
+const screen=el('view'), ctx=screen.getContext('2d',{alpha:false}), W=1280,H=720;
+const names=clips.map(k=>k.slice(3)), decks=[0,1], bank=el('bank');
+let hold=false,black=false,mirror=false,transition=null,remote=null,rc,tempo=120,fx='',err='',loading=false;
+let m=0, last=performance.now(), taps=[],serial=0;
+el('help').onclick=()=>el('info').showModal();
+const phase=el('phase'); for(let i=0;i<16;i++)phase.append(document.createElement('i'));
+const vids=clips.map((clip,i)=>{
+ const v=document.createElement('video');
+ v.muted=v.loop=v.playsInline=true;v.preload='auto';v.dataset.path='Loops/'+clip+'.mp4';
+ v.onerror=()=>{loading=false;err='Load failed · tap the scene to retry'};
+ const pad=document.createElement('div');pad.className='pad';
+ pad.innerHTML='<button><img alt="" src="Stills/'+clip+'.jpg"><span class="name"><span class="num">0'+(i+1)+'</span>'+names[i]+'</span></button><div class="assign"><button>A</button><button>B</button></div>';
+ const buttons=pad.querySelectorAll('button');
+ buttons[0].onclick=()=>trigger(i);
+ for(let d=0;d<2;d++)buttons[d+1].onclick=()=>{cancelFade();assign(i,d)};
+ bank.append(pad);return v;
+});
+function labels(){
+ for(let d=0;d<2;d++){
+  const l=d?'B':'A';el('to'+l).textContent=l+'  ·  '+names[decks[d]];
+  Array.from(bank.children).forEach((p,i)=>p.querySelectorAll('button')[d+1].className=i===decks[d]?'sel'+l:'');
+ }
+}
+function run(v){
+ if(!v.hasAttribute('src')||v.error){v.src=v.dataset.path;v.load()}
+ v.playbackRate=tempo*val('speed')/120;if(!hold)v.play().catch(e=>{if(e.name!=='AbortError')err='Click Restart to play'});}
+function assign(i,d){
+ decks[d]=i;labels();vids.forEach((v,k)=>{if(!decks.includes(k))v.pause()});run(vids[i]);
+}
+function setMix(x){m=x;el('mix').value=x*100}
+function cancelFade(){serial++;transition=null;loading=false;vids.forEach((v,i)=>{if(!decks.includes(i))v.pause()})}
+function fadeTo(d){
+ cancelFade();
+ if(!val('fade')||hold)setMix(d);
+ else transition={from:m,to:d,start:performance.now(),ms:60000*val('fade')/tempo};
+}
+function trigger(i){
+ cancelFade();err='';const id=serial;
+ const d=decks.includes(i)?decks.indexOf(i):(m<.5?1:0);
+ const v=vids[i];loading=true;
+ const go=()=>{if(id!==serial)return;assign(i,d);fadeTo(d)};
+ if(v.readyState>=2)go();else {v.addEventListener('loadeddata',go,{once:true});run(v)}
+}
+el('mix').oninput=()=>{cancelFade();setMix(val('mix')/100)};
+el('toA').onclick=()=>fadeTo(0);el('toB').onclick=()=>fadeTo(1);
+function rate(){tempo=Math.min(240,Math.max(40,val('bpm')||120));el('bpm').value=tempo;decks.forEach(i=>run(vids[i]))}
+el('bpm').onchange=el('speed').onchange=rate;
+el('bpm').addEventListener('keydown',e=>{if(['Enter','Escape'].includes(e.key))el('bpm').blur()});
+document.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>s.blur()));
+el('tap').onclick=()=>{
+ const t=performance.now();if(t-taps.at(-1)>1600)taps=[];
+ taps.push(t);taps=taps.slice(-6);if(taps.length>=2){el('bpm').value=Math.round(60000*(taps.length-1)/(t-taps[0]));rate()}
+};
+el('sync').onclick=()=>{err='';decks.forEach(i=>{vids[i].currentTime=0;run(vids[i])})};
+function toggle(id,b){el(id).classList.toggle('active',b);el(id).setAttribute('aria-pressed',String(b));return b}
+el('hold').onclick=()=>{hold=toggle('hold',!hold);decks.forEach(i=>hold?vids[i].pause():run(vids[i]))};
+el('black').onclick=()=>black=toggle('black',!black);
+el('mirror').onclick=()=>mirror=toggle('mirror',!mirror);
+const fxNames=['hue','zoom','trail','light'];
+function refresh(){
+ fxNames.forEach((k,i)=>el(k).nextElementSibling.textContent=val(k)+(i?'%':'°'));
+ fx=(val('hue')?'hue-rotate('+val('hue')+'deg) ':'')+(val('light')!==100?'brightness('+val('light')+'%)':'')||'none';
+}
+fxNames.forEach(k=>el(k).oninput=refresh);
+el('reset').onclick=()=>{fxNames.forEach(k=>el(k).value=el(k).defaultValue);mirror=toggle('mirror',false);el('mode').selectedIndex=0;refresh()};
+function full(c){const doc=c.ownerDocument;if(doc.fullscreenElement)doc.exitFullscreen();else c.requestFullscreen().catch(()=>err='Full screen unavailable')}
+el('full').onclick=screen.ondblclick=()=>full(screen);
+el('pop').onclick=()=>{
+ if(remote&&!remote.closed){remote.focus();return}
+ remote=window.open('','_blank','popup,width=960,height=540');
+ if(!remote){err='Allow pop-ups for Output';return}
+ const doc=remote.document;doc.title='Nonsplit • Output';
+ doc.body.style='margin:0;background:#000;overflow:hidden';
+ const c=doc.createElement('canvas');c.width=W;c.height=H;c.style='width:100vw;height:100vh;object-fit:contain;cursor:none';doc.body.append(c);
+ rc=c.getContext('2d',{alpha:false});c.ondblclick=()=>full(c);remote.onkeydown=e=>keyboard(e,c);err='';
+};
+function keyboard(e,c){
+ if(el('info').open||e.altKey||e.metaKey||e.ctrlKey||e.target.matches?.('input[type=number]'))return;
+ const k=e.key.toLowerCase(),action=({t:'tap',r:'sync',m:'mirror',' ':'hold',b:'black',arrowleft:'toA',arrowright:'toB'})[k];
+ if(e.target.matches?.('select')&&k.startsWith('arrow'))return;
+ if(!action&&k!=='f'&&!/^[1-8]$/.test(k))return;
+ e.preventDefault();if(e.repeat)return;
+ if(action)el(action).click();else if(k==='f')full(c);else trigger(+k-1);
+}
+window.onkeydown=e=>keyboard(e,screen);
+const mixCanvas=document.createElement('canvas');mixCanvas.width=W;mixCanvas.height=H;
+const buf=mixCanvas.getContext('2d',{alpha:false});
+function layer(i,alpha){
+ const v=vids[i];if(alpha<=0||v.readyState<2)return;
+ buf.globalAlpha=alpha;
+ const zoom=val('zoom')/100,w=W*zoom,h=H*zoom;
+ buf.drawImage(v,(W-w)/2,(H-h)/2,w,h);
+}
+function frame(t){
+ requestAnimationFrame(frame);
+ const dt=t-last;if(dt<15)return;last=t;
+ if(transition){
+  const p=Math.max(0,Math.min(1,(t-transition.start)/transition.ms));
+  setMix(transition.from+(transition.to-transition.from)*p*p*(3-2*p));if(p===1)transition=null;
+ }
+ const beat=Math.floor(vids[decks[m<.5?0:1]].currentTime*2)%16;
+ for(let i=0;i<16;i++)phase.children[i].classList.toggle('on',i===beat);
+ const waiting=(m<1&&vids[decks[0]].readyState<2)||(m>0&&vids[decks[1]].readyState<2);
+ const msg=err||(black?'Blackout':loading||waiting?'Loading':hold?'Frozen':transition?'Mixing':'Live');
+ if(el('msg').textContent!==msg)el('msg').textContent=msg;
+ if(black||!val('light')){ctx.fillStyle='black';ctx.fillRect(0,0,W,H)}
+ else if((m===1||vids[decks[0]].readyState>=2)&&(m===0||vids[decks[1]].readyState>=2)){
+  buf.globalCompositeOperation='source-over';buf.globalAlpha=1;buf.fillStyle='black';buf.fillRect(0,0,W,H);
+  const mode=el('mode').selectedIndex;
+  layer(decks[0],mode?Math.min(1,2*(1-m)):1);
+  if(mode)buf.globalCompositeOperation=mode===1?'screen':'lighter';
+  layer(decks[1],mode?Math.min(1,2*m):m);
+  ctx.save();ctx.filter=fx;ctx.globalAlpha=1-Math.pow(val('trail')/100,dt*.03);
+  if(mirror){ctx.drawImage(mixCanvas,0,0,W/2,H,0,0,W/2,H);ctx.translate(W,0);ctx.scale(-1,1);ctx.drawImage(mixCanvas,0,0,W/2,H,0,0,W/2,H)}
+  else ctx.drawImage(mixCanvas,0,0);
+  ctx.restore();
+ }
+ if(remote&&!remote.closed)rc.drawImage(screen,0,0);
+}
+const still=new Image();still.onload=()=>{if(!black&&vids[0].readyState<2)ctx.drawImage(still,0,0,W,H)};still.src='Stills/01_Necklace.jpg';
+labels();refresh();rate();requestAnimationFrame(frame);
+</script>
+</html>
